@@ -1,0 +1,27 @@
+diagnostics:
+  io_error:
+    description: "Check for disk I/O errors"
+    commands:
+      - dmesg | grep -i error
+      - sudo grep -i "I/O error" /var/log/messages*
+
+  reboot_check:
+    description: "Check reboot history"
+    commands:
+      - last -x | grep reboot
+      - who -b
+
+  test_connectivity:
+    description: "Check connectivity"
+    commands:
+      - hostname
+
+  disk_space:
+    description: "Check disk usage"
+    commands:
+      - df -h
+
+  kernel_version:
+    description: "Check kernel version"
+    commands:
+      - uname -a
